@@ -103,20 +103,20 @@ export async function POST(request: Request) {
 
       // Send Notification Email to Yourself
       try {
+        // Create message preview (first 50 characters)
+        const messagePreview = userMessage.length > 50 ? userMessage.substring(0, 50) + '...' : userMessage;
+        
         const { data, error } = await resend.emails.send({
-          from: `Website Contact Form <${senderEmail}>`, // Can customize 'from' name
+          from: `enyurao.xyz <${senderEmail}>`, // Can customize 'from' name
           to: [notificationRecipient],
-          subject: `New Contact Form Submission from ${userName}`,
-          // Include submission details in the notification
-          text: `New submission received:\n\nName: ${userName}\nEmail: ${userEmail}\n\nMessage:\n${userMessage}`,
+          subject: `[${userName}] ${messagePreview}`,
+          // Simplified format: Name, Email, Message
+          text: `Name: ${userName}\nEmail: ${userEmail}\nMessage: ${userMessage}`,
           html: `
-            <h2>New Contact Form Submission</h2>
             <p><strong>Name:</strong> ${userName}</p>
             <p><strong>Email:</strong> <a href="mailto:${userEmail}">${userEmail}</a></p>
-            <hr>
-            <p><strong>Message:</strong></p>
-            <p>${userMessage.replace(/\n/g, '<br>')}</p> 
-          `, // Basic HTML formatting for notification
+            <p><strong>Message:</strong> ${userMessage.replace(/\n/g, '<br>')}</p>
+          `,
         });
 
         if (error) {
