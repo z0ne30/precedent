@@ -38,7 +38,7 @@ const ScramblingText: React.FC<ScramblingTextProps> = ({
     overdrive: false, // Don't replace with underscores first
     overflow: false,  // Prevent text overflow during animation
     playOnMount: true, // Start animation immediately
-    ignore: [' ', '|'], // Keep spaces and pipes static during scramble
+    ignore: [' ', '|', '/', '@'], // Keep punctuation static during scramble
     // onAnimationStart: () => console.log('Scramble Start'),
     // onAnimationEnd: () => console.log('Scramble End'),
   });

@@ -1,31 +1,20 @@
-// Server Component Root Layout
 import "./globals.css";
 import cx from "classnames";
-import { ebGaramond } from "./fonts";
+import { serif, sans } from "./fonts";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
-// Import the new ClientLayout wrapper which handles client-side hooks and components
 import ClientLayout from './components/ClientLayout';
-import StructuredData from './components/StructuredData';
+
 export const metadata = {
-  title: "Enyu Rao - digital garden",
-  description: "some cool things i'm up to.",
+  title: "Enyu Rao",
+  description: "Operator, builder, storyteller.",
   metadataBase: new URL("https://enyurao.com/"),
-  keywords: [
-    "Enyu Rao",
-    "Enyu",
-    "Rao",
-    "personal website",
-    "portfolio",
-    "Launch Yard",
-    "Orbit",
-    "founder"
-  ],
+  keywords: ["Enyu Rao", "Enyu", "Rao", "Launch Yard", "Orbit", "founder"],
   authors: [{ name: "Enyu Rao" }],
   creator: "Enyu Rao",
   publisher: "Enyu Rao",
   openGraph: {
-    title: "Enyu Rao - digital garden",
-    description: "some cool things i'm up to.",
+    title: "Enyu Rao",
+    description: "Operator, builder, storyteller.",
     url: "https://enyurao.com/",
     siteName: "Enyu Rao",
     type: "website",
@@ -33,8 +22,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enyu Rao - digital garden",
-    description: "some cool things i'm up to.",
+    title: "Enyu Rao",
+    description: "Operator, builder, storyteller.",
     creator: "@enyurao",
   },
   robots: {
@@ -48,26 +37,16 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code", // You'll need to add this from Google Search Console
-  },
 };
-
-// Metadata export remains here in the Server Component
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // Removed useRef and client-side structure
   return (
-    // SessionProviderWrapper moved inside ClientLayout
-    <html lang="en" className="h-full">
-      {/* Added default text colors for light/dark modes */}
-      <body className={cx(ebGaramond.variable, "relative bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 h-full")}>
-        <StructuredData />
-        {/* Render the ClientLayout which contains all client-side hooks and structure */}
+    <html lang="en" className={cx(serif.variable, sans.variable, "h-full")}>
+      <body className="bg-paper text-ink h-full">
         <ClientLayout>{children}</ClientLayout>
         <VercelAnalytics />
       </body>

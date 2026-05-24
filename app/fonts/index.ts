@@ -1,21 +1,16 @@
-import { EB_Garamond } from 'next/font/google';
+import { Newsreader, Inter_Tight } from 'next/font/google';
 
-export const ebGaramond = EB_Garamond({
-  variable: '--font-eb-garamond',
+export const serif = Newsreader({
+  variable: '--font-serif',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'], // Include various weights
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  display: 'swap',
 });
 
-// Keep a secondary font for potential accent use
-export const inter = EB_Garamond({
-  variable: '--font-inter',
+export const sans = Inter_Tight({
+  variable: '--font-sans',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-});
-
-// Use EB Garamond for headings as well
-export const orbitron = EB_Garamond({
-  variable: '--font-orbitron',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500'],
+  display: 'swap',
 });

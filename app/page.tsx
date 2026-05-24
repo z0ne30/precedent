@@ -1,164 +1,128 @@
-'use client'; // Make this a client component
+'use client';
 
-import Link from "next/link";
-import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
-import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { recently } from './recently/items';
+
 const ScramblingText = dynamic(() => import('./components/ScramblingText'), { ssr: false });
-const ImageCarousel = dynamic(() => import('./components/ImageCarousel'), { ssr: false });
+
+const subtitles = [
+  "founding ops/growth @ judgment",
+  "ex magician @ orbit",
+  "chaser of uphill problems",
+];
+
+const currently = [
+  { label: "building", body: "Judgment Labs — continuous improvement for AI agents", href: "https://judgmentlabs.ai" },
+  { label: "reading", body: "Man and His Symbols — Carl Jung" },
+  { label: "chewing on", body: "how to compound exceptional people? how to find more?" },
+];
+
+const previously = [
+  {
+    name: "Orbit",
+    body: (
+      <>
+        a non-invasive neural interface,{" "}
+        <a
+          href="/orbit"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-rule underline-offset-4 hover:decoration-ink transition-colors"
+        >
+          ∅ = {`{x | x is an intractable problem}`}
+        </a>
+      </>
+    ),
+  },
+  {
+    name: "NH 48",
+    body: <>24 of 48 four-thousand-footers in 3 weeks. the rest can wait.</>,
+  },
+];
 
 export default function Home() {
-  const subtitles = [
-    "| magician @ orbit",
-    "| chaser of uphill problems", 
-    "| half-baked dev",
-    "| el padrón of launch yard",
-  ];
-
-  // Gallery images from public/images/gallery/
-  const galleryImages = [
-    "/images/gallery/27DE5FD2-00EB-47B2-93B4-25919DC4E559.png",
-    "/images/gallery/77015989212__7D8E3BCE-E1E6-4670-90AC-3282418CCB26.jpg",
-    "/images/gallery/DC9E6E81-113A-48A8-A0F4-96506D824164_1_105_c.jpeg",
-    "/images/gallery/image.png",
-    "/images/gallery/image1.png",
-    "/images/gallery/IMG_4AD58C67FF41-1.jpeg",
-    "/images/gallery/IMG_0985.jpg",
-    "/images/gallery/IMG_1021.JPG",
-    "/images/gallery/IMG_1041.jpg",
-    "/images/gallery/IMG_4622.JPG",
-    "/images/gallery/IMG_8850A80FF71E-1.jpeg",
-    "/images/gallery/IMG_24762889ED43-1.jpeg",
-    "/images/gallery/IMG_BEDD9C9B5774-1.jpeg",
-    "/images/gallery/JPEG image.jpeg",
-  ];
-
-  // State for shuffled images
-  const [shuffledImages, setShuffledImages] = useState<string[]>([]);
-
-  // Fisher-Yates shuffle algorithm
-  const shuffleArray = (array: string[]) => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  };
-
-  // Shuffle images on component mount
-  useEffect(() => {
-    setShuffledImages(shuffleArray(galleryImages));
-  }, []);
-  const primaryTextColor = "text-gray-900";
-  const accentColor = "text-teal-400";
-
-  // Framer Motion Variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3, // Stagger delay between children
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  };
-
   return (
-    <main className={`relative flex min-h-screen flex-col ${primaryTextColor} p-8 overflow-hidden`}>
-      {/* Main Content Area */}
-      <motion.article
-        className="z-10 w-full max-w-4xl mx-auto mt-16 space-y-8"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Name and Scrambling text on same line */}
-        <motion.header className="flex flex-row items-baseline gap-2 md:gap-4 max-w-3xl mx-auto" variants={itemVariants}>
-          <h1 className={`text-2xl md:text-3xl font-bold ${accentColor}`}>
-            Enyu Rao
-          </h1>
-          <div className="whitespace-nowrap">
-            <ScramblingText
-              texts={subtitles}
-              interval={3000}
-              className="text-lg text-gray-600 font-serif"
-            />
-          </div>
-        </motion.header>
+    <article className="mx-auto max-w-3xl px-6 pt-24 pb-16 sm:pt-32 sm:px-8">
+      <header className="mb-20 sm:mb-24">
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink">
+          Enyu Rao
+        </h1>
+        <div className="mt-2 font-sans text-base text-muted" style={{ textIndent: '-0.03em' }}>
+          <ScramblingText texts={subtitles} interval={3200} />
+        </div>
+      </header>
 
-        {/* Bio content */}
-        <motion.div className="space-y-6 text-left max-w-3xl mx-auto" variants={itemVariants}>
-          <p className="text-base leading-relaxed">
-            I was born <strong>thrice</strong>—
-          </p>
-          
-          <p className="text-base leading-relaxed">
-            <em>first, under Wushan(巫山)&apos;s mist-veiled peaks,</em> 
-          </p>
-          
-          <p className="text-base leading-relaxed">
-            <em>again, after crossing an ocean and an entire continent to the States</em> 
-          </p>
-          
-          <p className="text-base leading-relaxed">
-            <em>and then, carving a thirty-day line across the Continental Divide.</em> 
-          </p>
-          
-          <p className="text-base leading-relaxed mt-8 font-bold">
-            Mountains keep re-writing my DNA: the best views demand altitude and stubborn legs.
-          </p>
-        </motion.div>
+      <Section title="Currently">
+        <dl className="space-y-3">
+          {currently.map((item) => (
+            <div key={item.label} className="flex flex-col sm:flex-row sm:gap-6">
+              <dt className="font-sans text-xs uppercase tracking-[0.14em] text-muted pt-1.5 sm:w-28 sm:shrink-0">
+                {item.label}
+              </dt>
+              <dd className="font-serif text-lg leading-snug text-ink">
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-ink transition-colors">
+                    {item.body}
+                  </a>
+                ) : item.body}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
-        {/* Image carousel */}
-        <motion.div 
-          className="w-full max-w-3xl mx-auto my-12"
-          variants={itemVariants}
-        >
-          {shuffledImages.length > 0 && (
-            <ImageCarousel 
-              images={shuffledImages}
-              className="shadow-lg"
-            />
-          )}
-        </motion.div>
+      <Section title="Previously">
+        <ul className="space-y-4">
+          {previously.map((item) => (
+            <li key={item.name} className="flex flex-col sm:flex-row sm:gap-6">
+              <span className="font-sans text-xs uppercase tracking-[0.14em] text-muted pt-1.5 sm:w-28 sm:shrink-0">
+                {item.name}
+              </span>
+              <p className="font-serif text-lg leading-snug text-ink">
+                {item.body}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-        {/* More bio content */}
-        <motion.div className="space-y-6 text-left max-w-3xl mx-auto" variants={itemVariants}>
-          <p className="text-base leading-relaxed">
-            I court stubborn riddles—code that bites back, communities that need kindling, ideas that wear a size too large. Since childhood I&apos;ve wrestled them into shape.
-          </p>
-          
-          <p className="text-base leading-relaxed">
-            <strong>&quot;Why not?&quot;</strong> usually beats <strong>&quot;Why?&quot;</strong> in my playbook.
-          </p>
-          
-          <p className="text-base leading-relaxed mt-8">
-            I live on good music, stories, company—<em>and if they don&apos;t dance, well, they&apos;re no friends of mine.</em>
-          </p>
-        </motion.div>
+      <Section title="Recently">
+        <ul className="space-y-4">
+          {recently.map((item, i) => {
+            const showDate = i === 0 || recently[i - 1].date !== item.date;
+            return (
+              <li key={item.slug ?? `${item.date}-${item.title}`} className="flex flex-col sm:flex-row sm:gap-6">
+                <span className="font-sans text-xs uppercase tracking-[0.14em] text-muted pt-1.5 sm:w-28 sm:shrink-0">
+                  {showDate ? item.date : ''}
+                </span>
+                <p className="font-serif text-lg leading-snug text-ink">
+                  {item.slug ? (
+                    <Link href={`/recently/${item.slug}`} className="underline decoration-rule underline-offset-4 hover:decoration-ink transition-colors">
+                      {item.title}
+                    </Link>
+                  ) : item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-ink transition-colors">
+                      {item.title}
+                    </a>
+                  ) : item.title}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+    </article>
+  );
+}
 
-        {/* Get in touch button */}
-        <motion.div className="pt-8 pb-32 max-w-3xl mx-auto" variants={itemVariants}>
-          <Link 
-            href="/contact" 
-            className="inline-block text-base underline decoration-2 underline-offset-4 hover:text-teal-600 transition-colors duration-200 font-medium"
-          >
-            get in touch
-          </Link>
-          <span className="text-base text-gray-600 ml-2">& send me a book/song rec!</span>
-        </motion.div>
-
-      </motion.article>
-    </main>
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mb-16">
+      <h2 className="font-sans text-xs uppercase tracking-[0.18em] text-muted mb-6 border-t border-rule pt-4">
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }
