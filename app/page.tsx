@@ -56,8 +56,8 @@ export default function Home() {
       <Section title="Currently">
         <dl className="space-y-3">
           {currently.map((item) => (
-            <div key={item.label} className="flex flex-col sm:flex-row sm:gap-6">
-              <dt className="font-sans text-xs uppercase tracking-[0.14em] text-muted pt-1.5 sm:w-28 sm:shrink-0">
+            <div key={item.label} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-6">
+              <dt className="font-sans text-xs uppercase tracking-[0.14em] text-muted sm:w-28 sm:shrink-0">
                 {item.label}
               </dt>
               <dd className="font-serif text-lg leading-snug text-ink">
@@ -75,8 +75,8 @@ export default function Home() {
       <Section title="Previously">
         <ul className="space-y-4">
           {previously.map((item) => (
-            <li key={item.name} className="flex flex-col sm:flex-row sm:gap-6">
-              <span className="font-sans text-xs uppercase tracking-[0.14em] text-muted pt-1.5 sm:w-28 sm:shrink-0">
+            <li key={item.name} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-6">
+              <span className="font-sans text-xs uppercase tracking-[0.14em] text-muted sm:w-28 sm:shrink-0">
                 {item.name}
               </span>
               <p className="font-serif text-lg leading-snug text-ink">
@@ -92,8 +92,8 @@ export default function Home() {
           {recently.map((item, i) => {
             const showDate = i === 0 || recently[i - 1].date !== item.date;
             return (
-              <li key={item.slug ?? `${item.date}-${item.title}`} className="flex flex-col sm:flex-row sm:gap-6">
-                <span className="font-sans text-xs uppercase tracking-[0.14em] text-muted pt-1.5 sm:w-28 sm:shrink-0">
+              <li key={item.slug ?? `${item.date}-${item.title}`} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-6">
+                <span className="font-sans text-xs uppercase tracking-[0.14em] text-muted sm:w-28 sm:shrink-0">
                   {showDate ? item.date : ''}
                 </span>
                 <p className="font-serif text-lg leading-snug text-ink">

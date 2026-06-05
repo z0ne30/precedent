@@ -11,14 +11,14 @@ export type RecentlyItem = {
 
 export const recently: RecentlyItem[] = [
   {
+    href: "https://x.com/JudgmentLabs/status/2062973479268348193?s=20",
+    date: "May 2026",
+    title: "instigated bay-to-breakers stunt",
+  },
+  {
     href: "https://x.com/0xhappier/status/2054611959967064517?s=20",
     date: "May 2026",
     title: "wrapped truck, free ice cream, all over sf",
-  },
-  {
-    href: "https://x.com/0xhappier/status/2056028283201114566?s=20",
-    date: "May 2026",
-    title: "instigated bay-to-breakers stunt",
   },
   {
     slug: "bos-sf-road-trip",
