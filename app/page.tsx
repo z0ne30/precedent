@@ -14,7 +14,7 @@ const subtitles = [
 
 const currently = [
   { label: "building", body: "Judgment Labs — continuous improvement for AI agents", href: "https://judgmentlabs.ai" },
-  { label: "reading", body: "Man and His Symbols — Carl Jung" },
+  { label: "reading", body: "The Art of Doing Science and Engineering - Richard W. Hamming" },
   { label: "chewing on", body: "how to compound exceptional people? how to find more?" },
 ];
 
